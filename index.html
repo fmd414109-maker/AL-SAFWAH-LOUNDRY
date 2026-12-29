@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Safwah Tower Laundry | 15-Min Pickup Anywhere in Makkah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #0284c7;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --urgent: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Noto Sans Bengali', 'Noto Sans Arabic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #fff;
+      padding: 56px 0 48px;
+      text-align: center;
+    }
+    .pickup-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      max-width: 700px;
+      margin: 0 auto 26px;
+      opacity: 0.95;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-dark); }
+    .btn-call { background: #ffffff; color: var(--primary-dark); }
+    .btn-call:hover { background: #f1f5f9; }
+
+    /* Section titles */
+    section { padding: 48px 0 12px; }
+    .section-title {
+      text-align: center;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 0.96rem;
+    }
+
+    /* Services grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--urgent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    html[dir="rtl"] .badge { right: auto; left: 14px; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 8px; padding-right: 40px; }
+    html[dir="rtl"] .card h3 { padding-right: 0; padding-left: 40px; }
+    .price {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 10px 0 12px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    /* Features strip */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .feature-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+    }
+
+    /* Order Form */
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      max-width: 680px;
+      margin: 0 auto;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+    .form-group { margin-bottom: 15px; }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+    footer a { color: #38bdf8; text-decoration: none; }
+
+    /* Floating WhatsApp button */
+    .float-wa {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--wa);
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .float-wa:hover { background: var(--wa-dark); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" id="brandName">Al Safwah Tower Laundry</a>
+      <div class="lang-bar">
+        <button class="lang-btn active" onclick="setLang('en', this)">English</button>
+        <button class="lang-btn" onclick="setLang('bn', this)">বাংলা</button>
+        <button class="lang-btn" onclick="setLang('ar', this)">العربية</button>
+        <button class="lang-btn" onclick="setLang('ms', this)">Melayu</button>
+        <button class="lang-btn" onclick="setLang('id', this)">Indonesia</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container">
+        <div class="pickup-pill" id="pickupPill">📍 Al Safwah Tower • Pickup within 15 Minutes Anywhere in Makkah</div>
+        <h1 id="heroTitle">Al Safwah Tower Laundry</h1>
+        <p id="heroSub">We collect laundry from anywhere in Makkah within 15 minutes. Gentle Ihram care, normal wash & iron, and urgent delivery within 2 hours.</p>
+        <div class="hero-actions">
+          <a href="#" id="heroWaBtn" target="_blank" rel="noopener" class="btn btn-wa">Order on WhatsApp</a>
+          <a href="tel:+966541216650" id="heroCallBtn" class="btn btn-call">Call: 0541216650</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="container">
+      <h2 class="section-title" id="servicesTitle">Services & Price List</h2>
+      <p class="section-sub" id="servicesSub">Affordable prices in Saudi Riyal (SAR) with Cash on Delivery</p>
+
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3 id="srv1Title">Ihram Wash & Dry</h3>
+            <div class="price">15 SAR</div>
+            <p id="srv1Desc">Clean, gentle, and careful washing & drying for Ihram garments.</p>
+          </div>
+          <a href="#" id="srv1Btn" target="_blank" rel="noopener" class="btn btn-wa">Order on WhatsApp</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3 id="srv2Title">Normal Wash & Iron</h3>
+            <div class="price">15 SAR / kg</div>
+            <p id="srv2Desc">Everyday clothes washed, dried, and neatly pressed per kilogram.</p>
+          </div>
+          <a href="#" id="srv2Btn" target="_blank" rel="noopener" class="btn btn-wa">Order on WhatsApp</a>
+        </div>
+
+        <div class="card">
+          <span class="badge" id="urgentBadge">2 Hours Delivery</span>
+          <div>
+            <h3 id="srv3Title">Urgent / Express Wash</h3>
+            <div class="price">30 SAR</div>
+            <p id="srv3Desc">Fast wash & iron with guaranteed delivery within 2 hours.</p>
+          </div>
+          <a href="#" id="srv3Btn" target="_blank" rel="noopener" class="btn btn-wa">Order on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feature-box" id="feat1">⏱️ 15-Min Pickup in Makkah</div>
+        <div class="feature-box" id="feat2">⚡ Delivery Within 2 Hours</div>
+        <div class="feature-box" id="feat3">🧼 Gentle Ihram Care</div>
+        <div class="feature-box" id="feat4">💵 Cash on Delivery</div>
+      </div>
+    </section>
+
+    <section class="container" id="order">
+      <h2 class="section-title" id="formTitle">Book 15-Minute Pickup</h2>
+      <p class="section-sub" id="formSub">Fill in your hotel details and send your order directly on WhatsApp</p>
+
+      <div class="form-card">
+        <form id="orderForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custName" id="lblName">Your Name</label>
+              <input type="text" id="custName" required placeholder="e.g. Abdullah" />
+            </div>
+            <div class="form-group">
+              <label for="custPhone" id="lblPhone">Phone / WhatsApp Number</label>
+              <input type="tel" id="custPhone" required placeholder="e.g. 05XXXXXXXX" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="hotelName" id="lblHotel">Hotel Name</label>
+              <input type="text" id="hotelName" required placeholder="e.g. Al Safwah Tower / Clock Tower" />
+            </div>
+            <div class="form-group">
+              <label for="roomNo" id="lblRoom">Room Number</label>
+              <input type="text" id="roomNo" required placeholder="e.g. 405" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="areaName" id="lblArea">Area in Makkah</label>
+            <input type="text" id="areaName" placeholder="e.g. Al Safwah Tower, Ajyad, Ibrahim Al Khalil Rd, Misfalah, Aziziyah" />
+          </div>
+
+          <div class="form-group">
+            <label for="serviceType" id="lblService">Select Service</label>
+            <select id="serviceType">
+              <option value="Ihram Wash & Dry (15 SAR)">Ihram Wash & Dry — 15 SAR</option>
+              <option value="Normal Wash & Iron (15 SAR/kg)">Normal Wash & Iron — 15 SAR / kg</option>
+              <option value="Urgent / Express (30 SAR - 2 Hours Delivery)">Urgent / Express (Delivery within 2 Hours) — 30 SAR</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="notes" id="lblNotes">Notes (Optional)</label>
+            <textarea id="notes" rows="2" placeholder="Number of clothes or pickup time..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-wa" style="width:100%;" id="submitBtn">Send Order on WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong id="footTitle">Al Safwah Tower Laundry</strong></p>
+      <p id="footLoc">Location: Al Safwah Tower, Makkah, Saudi Arabia</p>
+      <p>WhatsApp & Call: <a href="tel:+966541216650">+966 54 121 6650 (0541216650)</a></p>
+      <p><a href="https://maps.google.com/?q=Al+Safwah+Tower+Makkah" target="_blank" rel="noopener" id="mapLink">Open Al Safwah Tower in Google Maps</a></p>
+    </div>
+  </footer>
+
+  <a href="#" id="floatWa" target="_blank" rel="noopener" class="float-wa">WhatsApp: 0541216650</a>
+
+  <script>
+    const WA_NUMBER = "966541216650";
+
+    const TRANSLATIONS = {
+      en: {
+        dir: "ltr",
+        brand: "Al Safwah Tower Laundry",
+        pickupPill: "📍 Al Safwah Tower • Pickup within 15 Minutes Anywhere in Makkah",
+        heroTitle: "Al Safwah Tower Laundry",
+        heroSub: "We collect laundry from anywhere in Makkah within 15 minutes. Gentle Ihram care, normal wash & iron, and urgent delivery within 2 hours.",
+        waBtn: "Order on WhatsApp",
+        callBtn: "Call: 0541216650",
+        servicesTitle: "Services & Price List",
+        servicesSub: "Affordable prices in Saudi Riyal (SAR) with Cash on Delivery",
+        srv1Title: "Ihram Wash & Dry",
+        srv1Desc: "Clean, gentle, and careful washing & drying for Ihram garments.",
+        srv2Title: "Normal Wash & Iron",
+        srv2Desc: "Everyday clothes washed, dried, and neatly pressed per kilogram.",
+        srv3Title: "Urgent / Express Wash",
+        srv3Desc: "Fast wash & iron with guaranteed delivery within 2 hours.",
+        urgentBadge: "2 Hours Delivery",
+        feat1: "⏱️ 15-Min Pickup in Makkah",
+        feat2: "⚡ Delivery Within 2 Hours",
+        feat3: "🧼 Gentle Ihram Care",
+        feat4: "💵 Cash on Delivery",
+        formTitle: "Book 15-Minute Pickup",
+        formSub: "Fill in your hotel details and send your order directly on WhatsApp",
+        lblName: "Your Name",
+        lblPhone: "Phone / WhatsApp Number",
+        lblHotel: "Hotel Name",
+        lblRoom: "Room Number",
+        lblArea: "Area in Makkah",
+        lblService: "Select Service",
+        lblNotes: "Notes (Optional)",
+        submitBtn: "Send Order on WhatsApp",
+        footLoc: "Location: Al Safwah Tower, Makkah, Saudi Arabia",
+        mapLink: "Open Al Safwah Tower in Google Maps",
+        msgHero: "Assalamu Alaikum, I would like to book 15-minute laundry pickup in Makkah.",
+        msgSrv1: "Assalamu Alaikum, I want to order Ihram Wash & Dry (15 SAR) - 15-min pickup.",
+        msgSrv2: "Assalamu Alaikum, I want to order Normal Wash & Iron (15 SAR/kg) - 15-min pickup.",
+        msgSrv3: "Assalamu Alaikum, I want Urgent/Express Wash (30 SAR, Delivery within 2 Hours)."
+      },
+      bn: {
+        dir: "ltr",
+        brand: "আল সাফওয়াহ টাওয়ার লন্ড্রি",
+        pickupPill: "📍 আল সাফওয়াহ টাওয়ার • মক্কার যেকোনো জায়গা থেকে ১৫ মিনিটে পিকআপ",
+        heroTitle: "আল সাফওয়াহ টাওয়ার লন্ড্রি",
+        heroSub: "মক্কার সব জায়গা থেকে মাত্র ১৫ মিনিটের মধ্যে কাপড় পিকআপ করা হয়। ইহরামের কাপড়, সাধারণ ধোয়া ও আয়রন এবং ২ ঘণ্টার মধ্যে আর্জেন্ট ডেলিভারি।",
+        waBtn: "হোয়াটসঅ্যাপে অর্ডার করুন",
+        callBtn: "কল করুন: 0541216650",
+        servicesTitle: "সার্ভিস ও রেট লিস্ট",
+        servicesSub: "সাশ্রয়ী রিয়াল (SAR) রেট ও ক্যাশ অন ডেলিভারি",
+        srv1Title: "ইহরামের কাপড় ধোয়া ও শুকানো",
+        srv1Desc: "ইহরামের কাপড়ের জন্য যত্নসহকারে পরিষ্কার ধোয়া ও শুকানো।",
+        srv2Title: "সাধারণ ধোয়া ও আয়রন (প্রতি কেজি)",
+        srv2Desc: "দৈনন্দিন কাপড় পরিষ্কার করে ধোয়া ও সুন্দরভাবে আয়রন।",
+        srv3Title: "আর্জেন্ট / এক্সপ্রেস সার্ভিস",
+        srv3Desc: "জরুরি ধোয়া ও আয়রন—মাত্র ২ ঘণ্টার মধ্যে ডেলিভারি।",
+        urgentBadge: "২ ঘণ্টায় ডেলিভারি",
+        feat1: "⏱️ ১৫ মিনিটে পিকআপ",
+        feat2: "⚡ ২ ঘণ্টার মধ্যে ডেলিভারি",
+        feat3: "🧼 ইহরামের বিশেষ যত্ন",
+        feat4: "💵 ক্যাশ অন ডেলিভারি",
+        formTitle: "১৫ মিনিটে পিকআপ বুক করুন",
+        formSub: "নিচের তথ্যগুলো লিখে সরাসরি হোয়াটসঅ্যাপে অর্ডার পাঠান",
+        lblName: "আপনার নাম",
+        lblPhone: "মোবাইল / হোয়াটসঅ্যাপ নম্বর",
+        lblHotel: "হোটেলের নাম",
+        lblRoom: "রুম নম্বর",
+        lblArea: "মক্কার এলাকা",
+        lblService: "সার্ভিস বেছে নিন",
+        lblNotes: "অতিরিক্ত তথ্য (ঐচ্ছিক)",
+        submitBtn: "হোয়াটসঅ্যাপে অর্ডার পাঠান",
+        footLoc: "লোকেশন: আল সাফওয়াহ টাওয়ার, মক্কা, সৌদি আরব",
+        mapLink: "গুগল ম্যাপে আল সাফওয়াহ টাওয়ার দেখুন",
+        msgHero: "আসসালামু আলাইকুম, আমি মক্কায় ১৫ মিনিটের লন্ড্রি পিকআপ নিতে চাই।",
+        msgSrv1: "আসসালামু আলাইকুম, আমি ইহরামের কাপড় ধোয়াতে চাই (15 SAR)।",
+        msgSrv2: "আসসালামু আলাইকুম, আমি সাধারণ কাপড় ধোয়া ও আয়রন করাতে চাই (15 SAR/kg)।",
+        msgSrv3: "আসসালামু আলাইকুম, আমার আর্জেন্ট লন্ড্রি লাগবে (30 SAR, ২ ঘণ্টার মধ্যে ডেলিভারি)।"
+      },
+      ar: {
+        dir: "rtl",
+        brand: "مغسلة برج الصفوة",
+        pickupPill: "📍 برج الصفوة • استلام خلال 15 دقيقة من أي مكان في مكة",
+        heroTitle: "مغسلة برج الصفوة - مكة",
+        heroSub: "نستلم الملابس من أي مكان في مكة خلال 15 دقيقة. عناية خاصة بالإحرام وتوصيل عاجل خلال ساعتين.",
+        waBtn: "اطلب عبر واتساب",
+        callBtn: "اتصل: 0541216650",
+        servicesTitle: "الخدمات والأسعار",
+        servicesSub: "أسعار مناسبة بالريال السعودي والدفع عند الاستلام",
+        srv1Title: "غسيل وتجفيف الإحرام",
+        srv1Desc: "غسيل نظيف ولطيف مع تجفيف لملابس الإحرام.",
+        srv2Title: "غسيل وكي عادي (للكيلو)",
+        srv2Desc: "غسيل وكي الملابس اليومية بعناية لكل كيلو.",
+        srv3Title: "غسيل عاجل / مستعجل",
+        srv3Desc: "غسيل وكي سريع مع التوصيل خلال ساعتين.",
+        urgentBadge: "التوصيل خلال ساعتين",
+        feat1: "⏱️ استلام خلال 15 دقيقة",
+        feat2: "⚡ التوصيل خلال ساعتين",
+        feat3: "🧼 عناية بالإحرام",
+        feat4: "💵 الدفع عند الاستلام",
+        formTitle: "احجز استلام خلال 15 دقيقة",
+        formSub: "أدخل بيانات الفندق وأرسل طلبك مباشرة عبر واتساب",
+        lblName: "الاسم",
+        lblPhone: "رقم الجوال / واتساب",
+        lblHotel: "اسم الفندق",
+        lblRoom: "رقم الغرفة",
+        lblArea: "المنطقة في مكة",
+        lblService: "اختر الخدمة",
+        lblNotes: "ملاحظات (اختياري)",
+        submitBtn: "إرسال الطلب عبر واتساب",
+        footLoc: "الموقع: برج الصفوة، مكة المكرمة، المملكة العربية السعودية",
+        mapLink: "افتح موقع برج الصفوة في خرائط جوجل",
+        msgHero: "السلام عليكم، أرغب في استلام ملابس خلال 15 دقيقة في مكة.",
+        msgSrv1: "السلام عليكم، أريد غسيل وتجفيف الإحرام (15 ريال).",
+        msgSrv2: "السلام عليكم، أريد غسيل وكي عادي (15 ريال للكيلو).",
+        msgSrv3: "السلام عليكم، أريد غسيل عاجل (30 ريال، التوصيل خلال ساعتين)."
+      },
+      ms: {
+        dir: "ltr",
+        brand: "Dobi Menara Al Safwah",
+        pickupPill: "📍 Menara Al Safwah • Ambil dalam 15 Minit di Mana Sahaja di Mekah",
+        heroTitle: "Dobi Menara Al Safwah",
+        heroSub: "Kami ambil pakaian dari mana-mana kawasan di Mekah dalam 15 minit. Penjagaan Ihram dan penghantaran segera dalam 2 jam.",
+        waBtn: "Tempah di WhatsApp",
+        callBtn: "Hubungi: 0541216650",
+        servicesTitle: "Senarai Harga & Servis",
+        servicesSub: "Harga berpatutan dalam Riyal (SAR) & bayar semasa terima",
+        srv1Title: "Basuh & Kering Ihram",
+        srv1Desc: "Basuhan bersih dan teliti khas untuk kain Ihram.",
+        srv2Title: "Basuh & Seterika Biasa",
+        srv2Desc: "Pakaian harian dibasuh dan diseterika rapi mengikut kg.",
+        srv3Title: "Dobi Segera / Ekspres",
+        srv3Desc: "Basuh & seterika pantas, penghantaran dalam 2 jam.",
+        urgentBadge: "Siap 2 Jam",
+        feat1: "⏱️ Ambil 15 Minit",
+        feat2: "⚡ Penghantaran 2 Jam",
+        feat3: "🧼 Penjagaan Ihram",
+        feat4: "💵 Bayar Semasa Terima",
+        formTitle: "Tempah Ambil 15 Minit",
+        formSub: "Isi maklumat hotel dan hantar terus ke WhatsApp kami",
+        lblName: "Nama Anda",
+        lblPhone: "No. Telefon / WhatsApp",
+        lblHotel: "Nama Hotel",
+        lblRoom: "Nombor Bilik",
+        lblArea: "Kawasan di Mekah",
+        lblService: "Pilih Servis",
+        lblNotes: "Nota (Pilihan)",
+        submitBtn: "Hantar Tempahan ke WhatsApp",
+        footLoc: "Lokasi: Al Safwah Tower, Mekah, Arab Saudi",
+        mapLink: "Buka Al Safwah Tower di Google Maps",
+        msgHero: "Assalamualaikum, saya mahu servis ambil dobi dalam 15 minit di Mekah.",
+        msgSrv1: "Assalamualaikum, saya mahu servis Basuh & Kering Ihram (15 SAR).",
+        msgSrv2: "Assalamualaikum, saya mahu Basuh & Seterika Biasa (15 SAR/kg).",
+        msgSrv3: "Assalamualaikum, saya mahu Dobi Segera (30 SAR, siap dalam 2 jam)."
+      },
+      id: {
+        dir: "ltr",
+        brand: "Laundry Al Safwah Tower",
+        pickupPill: "📍 Al Safwah Tower • Jemput 15 Menit di Seluruh Makkah",
+        heroTitle: "Laundry Al Safwah Tower",
+        heroSub: "Kami menjemput pakaian dari seluruh wilayah Makkah dalam 15 menit. Perawatan Ihram dan pengiriman kilat dalam 2 jam.",
+        waBtn: "Pesan via WhatsApp",
+        callBtn: "Telepon: 0541216650",
+        servicesTitle: "Daftar Layanan & Harga",
+        servicesSub: "Harga terjangkau dalam Riyal (SAR) & bayar di tempat",
+        srv1Title: "Cuci & Kering Ihram",
+        srv1Desc: "Pencucian bersih dan hati-hati khusus pakaian Ihram.",
+        srv2Title: "Cuci & Setrika Normal",
+        srv2Desc: "Pakaian harian dicuci dan disetrika rapi per kilogram.",
+        srv3Title: "Laundry Kilat / Ekspres",
+        srv3Desc: "Cuci & setrika cepat, pengiriman dalam 2 jam.",
+        urgentBadge: "Selesai 2 Jam",
+        feat1: "⏱️ Jemput 15 Menit",
+        feat2: "⚡ Pengiriman 2 Jam",
+        feat3: "🧼 Perawatan Ihram",
+        feat4: "💵 Bayar di Tempat",
+        formTitle: "Pesan Jemput 15 Menit",
+        formSub: "Isi detail hotel dan kirim pesanan langsung ke WhatsApp",
+        lblName: "Nama Anda",
+        lblPhone: "No. HP / WhatsApp",
+        lblHotel: "Nama Hotel",
+        lblRoom: "Nomor Kamar",
+        lblArea: "Area di Makkah",
+        lblService: "Pilih Layanan",
+        lblNotes: "Catatan (Opsional)",
+        submitBtn: "Kirim Pesanan ke WhatsApp",
+        footLoc: "Lokasi: Al Safwah Tower, Makkah, Arab Saudi",
+        mapLink: "Buka Al Safwah Tower di Google Maps",
+        msgHero: "Assalamualaikum, saya ingin pesan jemput laundry 15 menit di Makkah.",
+        msgSrv1: "Assalamualaikum, saya mau pesan Cuci & Kering Ihram (15 SAR).",
+        msgSrv2: "Assalamualaikum, saya mau pesan Cuci & Setrika Normal (15 SAR/kg).",
+        msgSrv3: "Assalamualaikum, saya mau Laundry Kilat (30 SAR, pengiriman dalam 2 jam)."
+      }
+    };
+
+    let currentLang = "en";
+
+    function waUrl(text) {
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function setLang(lang, btn) {
+      currentLang = lang;
+      const t = TRANSLATIONS[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      document.getElementById("brandName").textContent = t.brand;
+      document.getElementById("footTitle").textContent = t.brand;
+      document.getElementById("pickupPill").textContent = t.pickupPill;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSub").textContent = t.heroSub;
+      document.getElementById("heroWaBtn").textContent = t.waBtn;
+      document.getElementById("heroCallBtn").textContent = t.callBtn;
+      document.getElementById("servicesTitle").textContent = t.servicesTitle;
+      document.getElementById("servicesSub").textContent = t.servicesSub;
+      document.getElementById("srv1Title").textContent = t.srv1Title;
+      document.getElementById("srv1Desc").textContent = t.srv1Desc;
+      document.getElementById("srv1Btn").textContent = t.waBtn;
+      document.getElementById("srv2Title").textContent = t.srv2Title;
+      document.getElementById("srv2Desc").textContent = t.srv2Desc;
+      document.getElementById("srv2Btn").textContent = t.waBtn;
+      document.getElementById("srv3Title").textContent = t.srv3Title;
+      document.getElementById("srv3Desc").textContent = t.srv3Desc;
+      document.getElementById("srv3Btn").textContent = t.waBtn;
+      document.getElementById("urgentBadge").textContent = t.urgentBadge;
+      document.getElementById("feat1").textContent = t.feat1;
+      document.getElementById("feat2").textContent = t.feat2;
+      document.getElementById("feat3").textContent = t.feat3;
+      document.getElementById("feat4").textContent = t.feat4;
+      document.getElementById("formTitle").textContent = t.formTitle;
+      document.getElementById("formSub").textContent = t.formSub;
+      document.getElementById("lblName").textContent = t.lblName;
+      document.getElementById("lblPhone").textContent = t.lblPhone;
+      document.getElementById("lblHotel").textContent = t.lblHotel;
+      document.getElementById("lblRoom").textContent = t.lblRoom;
+      document.getElementById("lblArea").textContent = t.lblArea;
+      document.getElementById("lblService").textContent = t.lblService;
+      document.getElementById("lblNotes").textContent = t.lblNotes;
+      document.getElementById("submitBtn").textContent = t.submitBtn;
+      document.getElementById("footLoc").textContent = t.footLoc;
+      document.getElementById("mapLink").textContent = t.mapLink;
+
+      document.getElementById("heroWaBtn").href = waUrl(t.msgHero);
+      document.getElementById("floatWa").href = waUrl(t.msgHero);
+      document.getElementById("srv1Btn").href = waUrl(t.msgSrv1);
+      document.getElementById("srv2Btn").href = waUrl(t.msgSrv2);
+      document.getElementById("srv3Btn").href = waUrl(t.msgSrv3);
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const hotel = document.getElementById("hotelName").value.trim();
+      const room = document.getElementById("roomNo").value.trim();
+      const area = document.getElementById("areaName").value.trim();
+      const service = document.getElementById("serviceType").value;
+      const notes = document.getElementById("notes").value.trim();
+
+      const msg =
+        `New Laundry Order - Al Safwah Tower (${currentLang.toUpperCase()})\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Hotel: ${hotel}\n` +
+        `Room: ${room}\n` +
+        (area ? `Area: ${area}\n` : "") +
+        `Service: ${service}\n` +
+        (notes ? `Notes: ${notes}` : "");
+
+      window.open(waUrl(msg), "_blank");
+    });
+
+    // Initialize default language (English)
+    setLang("en");
+  </script>
+</body>
+</html>
